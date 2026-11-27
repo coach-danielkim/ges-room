@@ -50,6 +50,7 @@ input[type=text],input[type=datetime-local]{flex:1 1 220px;font:inherit;font-siz
 button{font:inherit;font-weight:700;font-size:15px;padding:12px 16px;min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:3px solid var(--r0);outline-offset:2px}
+.gl{font-weight:700;margin:0 0 8px}#gbtn{min-height:44px}.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:14px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
 .msg{margin:10px 0 0;font-size:15px}.hint{margin:10px 0 0;font-size:15px;background:var(--hi);border-radius:8px;padding:8px 12px}.msg.err{color:var(--r1)}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
 .who b{font-size:22px}.who a{color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline}
@@ -107,6 +108,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <main class="pad"><div class="wrap grid">
  <section>
   <div class="panel">
+   <div id="gsi" hidden><p class="gl">Google 계정으로 바로 찾기</p><div id="gbtn"></div><p class="or"><span>또는 직접 입력</span></p></div>
    <form id="f"><label for="q">신청할 때 쓴 이름, 이메일 또는 휴대폰 번호</label>
     <div class="row"><input type="text" id="q" autocomplete="name" placeholder="예: 홍길동 / name@gmail.com / 01012345678" inputmode="text" required><button type="submit">내 강의실 찾기</button></div></form>
    <p class="hint">휴대폰 번호는 <b>- 없이 숫자만</b> 입력해 주세요. (예: 01012345678)</p>
@@ -242,13 +244,14 @@ $('ics').onclick=()=>{const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').s
  L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='GES_내시간표.ics';a.click()};
 
 // search
-$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q)find(q)};
+async function find(q,g){
  const M=$('msg');M.className='msg';M.textContent='찾는 중…';let m=[];try{m=await lookup(q)}catch(err){};
- if(m.length!==1)$('out').onclick();if(!m.length){M.className='msg err';M.textContent='명단에서 찾지 못했습니다. 신청할 때 쓴 이름, 이메일, 휴대폰 번호(- 없이 숫자만)를 다시 확인해 주세요. 계속 안 되면 등록 데스크에 문의해 주세요.';return}
+ if(m.length!==1)$('out').onclick();if(!m.length){M.className='msg err';M.textContent=g?'로그인한 Google 계정('+g+')은 신청 명단에 없습니다. 신청할 때 쓴 이름이나 휴대폰 번호로 아래에서 조회해 주세요.':'명단에서 찾지 못했습니다. 신청할 때 쓴 이름, 이메일, 휴대폰 번호(- 없이 숫자만)를 다시 확인해 주세요. 계속 안 되면 등록 데스크에 문의해 주세요.';return}
  if(m.length>1){M.className='msg err';M.textContent='같은 이름으로 신청한 분이 여러 명입니다. 이메일이나 휴대폰 번호로 조회해 주세요.';return}
  const nq=normq(q),label=q.includes('@')?q.replace(/^(.{2}).*(@.*)$/,'$1***$2'):/^\d{9,}$/.test(nq)?nq.slice(0,3)+'-****-'+nq.slice(-4):q;const rec=m[0];
- ls.set('ges.me2',{rec,label});M.textContent='찾았습니다. 아래에서 시간대별 강의실을 확인하세요.';show(rec,label)};
-$('out').onclick=()=>{ls.set('ges.me2',null);me=P=null;$('me').hidden=true;$('tabs').innerHTML='';$('tl').innerHTML='<li class="empty" style="display:block">이름, 이메일 또는 휴대폰 번호를 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li>';};
+ ls.set('ges.me2',{rec,label});M.textContent='찾았습니다. 아래에서 시간대별 강의실을 확인하세요.';show(rec,label)}
+$('out').onclick=()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}ls.set('ges.me2',null);me=P=null;$('me').hidden=true;$('tabs').innerHTML='';$('tl').innerHTML='<li class="empty" style="display:block">이름, 이메일 또는 휴대폰 번호를 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li>';};
 
 // full timetable
 $('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장깨기 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
@@ -257,6 +260,14 @@ $('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장�
 // test mode
 $('simgo').onclick=()=>{const v=$('sim').value;if(!v)return;off=Date.parse(v+':00+09:00')-Date.now();fired={};$('simst').textContent='테스트 시각으로 동작 중입니다.';tick()};
 $('simoff').onclick=()=>{off=0;fired=ls.get('ges.fired')||{};$('simst').textContent='실시간으로 돌아왔습니다.';tick()};
+
+// Google login (client ID가 비어 있으면 버튼을 숨기고 기존 방식만 사용)
+const GOOGLE_CLIENT_ID='';
+if(GOOGLE_CLIENT_ID&&window.self===window.top&&window.crypto&&crypto.subtle){const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=()=>{try{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,auto_select:false,ux_mode:'popup',callback:r=>{try{const p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+   if(p.email){$('q').value='';find(p.email,p.email)}}catch(e){$('msg').textContent='Google 로그인 정보를 읽지 못했습니다. 아래에서 직접 조회해 주세요.'}}});
+  google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'ko',width:Math.min(320,$('gbtn').clientWidth||320)});$('gsi').hidden=false}catch(e){}};
+ document.head.appendChild(s)}
 
 // boot
 try{if('serviceWorker' in navigator&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
