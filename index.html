@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1b2d"><link rel="manifest" href="manifest.webmanifest">
+<title>GES 강의실 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, event-day wayfinding
+   IDEA a conference name badge that tells you which room to walk to
+   PICTURE the "지금/다음" badge: huge room name in its room colour + live progress bar
+   COLOUR white ground, night ink band, four room colours (blue, red, green, amber)
+   TYPE Noto Sans KR 900 for rooms/titles + Noto Sans KR 400/500 text
+   LAYOUT laptop: search+badge left, my timeline right; phone: title, search, badge, timeline */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#e3e6ea,#262c36);--card:light-dark(#f5f7f9,#161b22);--band:light-dark(#0f1b2d,#0a1220);--r0:light-dark(#1a62d6,#6ea8ff);--r1:light-dark(#d33a2c,#ff7f73);--r2:light-dark(#16803c,#5fd38d);--r3:light-dark(#c26100,#ffb057);--hi:light-dark(#fff6d6,#2a2410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
+.hwrap,.wrap{max-width:1180px;margin:0 auto}
+.hwrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+.sub{color:#c9d3e0;margin:8px 0 0;font-size:15px}
+.clock{font-size:clamp(28px,4vw,40px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:#c9d3e0;text-align:right}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{width:28px;height:6px;border-radius:3px}
+main{padding-block:24px 40px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:700;display:block;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],input[type=datetime-local]{flex:1 1 220px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--mut);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;font-size:15px;padding:12px 16px;min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:3px solid var(--r0);outline-offset:2px}
+.msg{margin:10px 0 0;font-size:15px}.msg.err{color:var(--r1)}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+.who b{font-size:22px}.who a{color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline}
+.badge{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.badge .top{padding:18px 18px 14px;color:#fff;background:var(--rc,var(--band))}
+.badge .k{font-size:14px;opacity:.9}
+.badge .room{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:4px 0 6px}
+.badge .ttl{font-size:17px;font-weight:500}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;width:0}
+.badge .rem{font-size:14px;margin-top:6px;opacity:.95;font-variant-numeric:tabular-nums}
+.badge .nx{padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.nx .t{font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--rc,var(--mut))}
+.alarm{margin-top:16px}.alarm p{margin:0 0 10px;font-size:15px;color:var(--mut)}
+.alarm .row button{flex:1 1 140px}
+.ok{color:var(--r2);font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 14px;padding:12px 8px;border-top:1px solid var(--line);border-radius:8px}
+ol.tl li .tm{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+ol.tl li .tm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+ol.tl li .d{font-size:15px}ol.tl li .d b{font-size:16px;display:block}
+ol.tl li .d span.m{color:var(--mut);font-size:14px}
+ol.tl li.past{opacity:.45}ol.tl li.now{background:var(--hi);border-top-color:transparent}
+ol.tl li.mine .d b::after{content:" · 내 강의";color:var(--r3)}
+.empty{color:var(--mut);padding:24px 4px;font-size:15px}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}td.tm{white-space:nowrap;font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));width:min(560px,calc(100% - 24px));z-index:9;background:var(--band);color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);border-left:8px solid var(--rc,#ffb057)}
+#toast b{display:block;font-size:18px}#toast p{margin:4px 0 10px}#toast button{background:#fff;color:#111;min-height:40px;padding:8px 14px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+</head><body>
+<header class="pad"><div class="hwrap">
+ <div><h1>GES 강의실 안내</h1>
+  <p class="sub">Google AI Educator Series · 11/28(토)–11/29(일) · 서울에듀테크소프트랩 (건국대 신공학관 1층)</p>
+  <div class="dots" aria-hidden="true"><i style="background:#4f8df5"></i><i style="background:#ef5b4c"></i><i style="background:#2fb565"></i><i style="background:#f5a623"></i></div></div>
+ <div class="clock" id="clock">--:--:--<small id="cdate">한국 시간</small></div>
+</div></header>
+
+<main class="pad"><div class="wrap grid">
+ <section>
+  <div class="panel">
+   <form id="f"><label for="q">신청할 때 쓴 이름 또는 이메일</label>
+    <div class="row"><input type="text" id="q" autocomplete="name" placeholder="예: 홍길동 또는 name@gmail.com" required><button type="submit">내 강의실 찾기</button></div></form>
+   <p class="msg" id="msg">입력하신 정보는 이 기기에만 저장되며, 명단은 화면에 표시되지 않습니다.</p>
+  </div>
+  <div id="me" hidden>
+   <div class="who"><b id="who"></b><a id="out">다른 사람으로 조회</a></div>
+   <div class="badge" id="badge"></div>
+   <div class="panel alarm">
+    <p id="astat">세션 종료 5분 전과 종료 시점에 알림을 드립니다. 이 페이지를 열어 두세요.</p>
+    <div class="row"><button id="on">🔔 알림 켜기</button><button class="ghost" id="test">알림 테스트</button><button class="ghost" id="wake">화면 켜두기</button><button class="ghost" id="ics" hidden>캘린더에 추가</button></div>
+    <p class="note">휴대폰은 화면이 꺼지거나 다른 앱으로 가면 알림이 늦을 수 있습니다. 알림을 놓치면 이 페이지를 다시 열어 확인하세요.</p>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="tabs" id="tabs"></div>
+  <h2 id="tlh">내 시간표</h2>
+  <ol class="tl" id="tl"><li class="empty" style="display:block">이름이나 이메일을 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li></ol>
+  <details><summary>전체 시간표 보기</summary><div id="all"></div></details>
+  <details><summary>운영자 테스트 (시간 이동)</summary>
+   <div class="row" style="margin-top:12px"><input type="datetime-local" id="sim" value="2026-11-29T11:14"><button class="ghost" id="simgo">이 시각으로</button><button class="ghost" id="simoff">실시간으로</button></div>
+   <p class="note" id="simst">한국 시간 기준입니다. 이동하면 그 시각의 화면과 알림을 미리 볼 수 있습니다.</p></details>
+ </section>
+</div></main>
+<div id="toast" hidden></div>
+
+<script id="data" type="application/json">[{"k":["ac77b79a5556c8b2","793c386e40254082"],"d1":1,"d2":null},{"k":["fb462b2b0fb8617a","ce7ac6ff5310d1cb"],"d1":1,"d2":null},{"k":["a8f291bf51d9c092","f99673def389a15e"],"d1":1,"d2":null},{"k":["4c0cc920a7ed6e67","34b26e72efc80f95"],"d1":1,"d2":"2020"},{"k":["c6c677f47aa8025b","4d3a18289a38bf7f"],"d1":0,"d2":"0033"},{"k":["22181d1cc1764871","43759663026308fb"],"d1":0,"d2":"2112"},{"k":["6cbd5fdecb43800c","fa0806d07b5191a5"],"d1":0,"d2":"0020"},{"k":["8f5d83429a111004","46b3348ea0ce8bdb"],"d1":0,"d2":"3010"},{"k":["38727fc8aba01867","a85d94554eca8c1e"],"d1":0,"d2":"0321"},{"k":["13daebe5909903c9","a4716b95f5af8863"],"d1":0,"d2":"1230"},{"k":["3a4ba02b0d2c0679","e63a2e14de51735f"],"d1":0,"d2":"0102"},{"k":["3ecf11828c4d6ecb","88985784b6c0f38f"],"d1":0,"d2":"2333"},{"k":["15bbadd03020d975","79ac882d5291f5ff"],"d1":1,"d2":null},{"k":["e628db225695dd46","0d52c06aa05b873e"],"d1":1,"d2":null},{"k":["c0587f42898a5d07","4adde90c2f0cd9e9"],"d1":1,"d2":null},{"k":["f5a299802b3d1f91","f859a52a2404ccc8"],"d1":1,"d2":null},{"k":["aa4062040b9ae650","ea054b7d55899e59"],"d1":1,"d2":"0222"},{"k":["54fad574026fa41a","f75da44a951591d6"],"d1":1,"d2":null},{"k":["25e38dd67b3dcd8c","45bf603b26fd3ddd"],"d1":1,"d2":null},{"k":["5d9c410edfd5308f","a3239fd5f352344c"],"d1":1,"d2":null},{"k":["9c8d798cbadea1dc","a1f4fba1e47b6559"],"d1":1,"d2":null},{"k":["b7531d514c3387d0","544a679001dd9042"],"d1":1,"d2":null},{"k":["9ff26159b98a2569","d67bd96954b420c3"],"d1":1,"d2":null},{"k":["7ab623ad5f88a294","c29e576d7dbe4b6a"],"d1":1,"d2":null},{"k":["51528224729987c8","ef316240b5f9c5fd"],"d1":0,"d2":"1332"},{"k":["9caadd21c91dfa0f","cb699a747740feda"],"d1":1,"d2":"3203"},{"k":["d2ab6e86ca090870","95f6e26d521c4f7b"],"d1":1,"d2":"0133"},{"k":["fb3f7d7d24801c1e","bc0f8851fbfe5ffa"],"d1":1,"d2":"3123"},{"k":["183fe15bde6962a5","d813f10674f8f817"],"d1":1,"d2":"1312"},{"k":["ab694e646d08bb85","e8dd81509f96d962"],"d1":1,"d2":"0002"},{"k":["57ca4e3ea31e168d","4fe9b0418e110eb0"],"d1":1,"d2":"1221"},{"k":["fa850f4c2f078f7e","f39920c8d58648ac"],"d1":1,"d2":"0002"},{"k":["be75bcf8af74e94b","01fe1213184fddd8"],"d1":1,"d2":"0033"},{"k":["994038a163232d36","531694852ed51a1d"],"d1":1,"d2":"3122"},{"k":["a3da699ed059e301","ead514ea0ec80835"],"d1":1,"d2":"1203"},{"k":["3b085cbb29b93ce7","f6cc828aec44ac6d"],"d1":1,"d2":"3222"},{"k":["bcb2e18965221fee","7f90df0199bd7b6c"],"d1":1,"d2":"1223"},{"k":["b2879742be2716e2","cd21879b81421f18"],"d1":1,"d2":"0001"},{"k":["f91195825339e8ab","2c8a6ed92407f37a"],"d1":1,"d2":"2122"},{"k":["2970fe18f64135f2","b6072b299e0773e0"],"d1":1,"d2":"2332"},{"k":["19754c22830b8902","1b673950b40ae1ca"],"d1":1,"d2":"2013"},{"k":["b72038b361ad2ed4","2905ec22d9056a31"],"d1":1,"d2":"1321"},{"k":["00614379df2d1dbc","284c0c59202db767"],"d1":1,"d2":"0032"},{"k":["a724a75303de5493","df2ea3ce9858b4ab"],"d1":1,"d2":"2002"},{"k":["ea6f821aea13b30c","bb5429f7ea2bc1a1"],"d1":0,"d2":"3223"},{"k":["87c47b8661244188","b05d92f520520c59"],"d1":0,"d2":"2321"},{"k":["81d4cc3b5852aaa3","820f186cbda1857b"],"d1":0,"d2":"0203"},{"k":["72729d66f4f067d7","545107cf21a93948"],"d1":0,"d2":"0110"},{"k":["50c5bfb0648fa658","a1a1038f23aa07a8"],"d1":0,"d2":"1222"},{"k":["3294e2ceb6ac79e4","db37e943686e80a3"],"d1":0,"d2":"2322"},{"k":["8c151a23f9d4ed2d","679648327b6f2f4c"],"d1":0,"d2":"2323"},{"k":["07541fa3d6704568","0083b6bbdea144e4"],"d1":0,"d2":"2122"},{"k":["64e7b40d9f0b26f0","08798eb2b8115cd9"],"d1":0,"d2":"0022"},{"k":["8c28c5eee517b08a","ea8f34e29caad9aa"],"d1":0,"d2":"2031"},{"k":["1943125f54e280fc","3c1b67a32c8cd371"],"d1":0,"d2":"1332"},{"k":["f91d31b54587bef8","24c28abfb53799fb"],"d1":0,"d2":"0310"},{"k":["9f70f34e78bc0a1d","b2ded8e129a731b4"],"d1":0,"d2":"2321"},{"k":["913341b776c4e09a","0089bfa459955731"],"d1":0,"d2":"0212"},{"k":["b9dee37f0986a7d6","f34fbc521f42088a"],"d1":0,"d2":"2130"},{"k":["320affbc57c79096","11ff37a5f5bad74b"],"d1":0,"d2":"0201"},{"k":["853b40812a09fd80","7201af0a8b0eb7df"],"d1":0,"d2":"1303"},{"k":["8e36547d6b77771d","6d76282f0d9d97dd"],"d1":0,"d2":"0003"},{"k":["90560397f85a884c","6c80aff43e206c97"],"d1":0,"d2":"1332"},{"k":["5adf105a2c5fa754","198760e667d58d42"],"d1":0,"d2":"2323"},{"k":["e6a56edc2ecb1224","3172dfd021aca9d4"],"d1":0,"d2":"1002"},{"k":["c43338cb27b394cf","6c52ffe0741e0e2f"],"d1":0,"d2":"2122"},{"k":["afa56bb61e1f7812","8840ceec9377af74"],"d1":0,"d2":"0210"},{"k":["7e8fea705c8c8a31","8d2a92dadefc19e3"],"d1":0,"d2":"0130"},{"k":["818a5e088a029bab","d6c925761acf94fe"],"d1":1,"d2":"3230"},{"k":["098e0d2ed1618ec9","1299e497c1039581"],"d1":0,"d2":"2310"},{"k":["0fbccacdc62febb3","0d3faf2f27c53023"],"d1":1,"d2":null},{"k":["38d19f804dcc6d30","de9c93f54a4b5e4e"],"d1":0,"d2":"3033"},{"k":["1874474e413f8a7b","7f37e2899b316c83"],"d1":0,"d2":"3233"},{"k":["ea7eb1c0998fae7f","ed8a8a77c09c7d35"],"d1":1,"d2":"2101"},{"k":["4e623071984d69eb","ab4a26ff8eaed7f3"],"d1":0,"d2":"0101"},{"k":["5cb2d4f058129c19","85da4f320b3007cb"],"d1":0,"d2":"2033"},{"k":["e2b2004990bdbfce","a910474ac7cfc89e"],"d1":1,"d2":null},{"k":["0811ff15e356c0c2","a3a44554181d61e1"],"d1":0,"d2":"2131"},{"k":["3e8260d03d8c8a12","5d8339190e8c1552"],"d1":0,"d2":"0330"},{"k":["5d79a06d648ea3dd","4f909074ac2706ab"],"d1":0,"d2":"0001"},{"k":["1fe308dbf607bc0f","042504a33469d0f4"],"d1":0,"d2":"2110"},{"k":["d6bffacc2d8c9032","74ce8b29350be3a9"],"d1":1,"d2":"1310"},{"k":["a1b75a8fde29a8d7","64c6e3ba51f567e0"],"d1":0,"d2":"0102"},{"k":["f30dc0d3f83b5665","cea33e8fc78a6f15"],"d1":1,"d2":"1320"},{"k":["8cbaa0591118d19b","13b09bfc16ab18c9"],"d1":1,"d2":"1320"},{"k":["c56eae6b5e30bbcf","fb0b0edb9d170fca"],"d1":1,"d2":"3021"},{"k":["b8d8ec44ee07a8c0","e05760e73bc05052"],"d1":1,"d2":"2322"},{"k":["e249eedcdc20ad51","356f4b154529154a"],"d1":1,"d2":"0203"},{"k":["b2f694aba69781fe","f42bbb05cf2ba1ce"],"d1":1,"d2":"0203"},{"k":["45a161fac4801463","75a3bb7482978f10"],"d1":1,"d2":"2330"},{"k":["3f553c5033f6c4a5","edd86e89aed61b92"],"d1":0,"d2":""},{"k":["afa1e2417d284207","a817c9299edb8b4e"],"d1":1,"d2":null},{"k":["e6c470d2651e85a9","e63a2e14de51735f"],"d1":0,"d2":""},{"k":["9dacf32a713c3e81","6018c21c286c2969"],"d1":1,"d2":""},{"k":["bedbd2b1db533dd4"],"ins":{"d1":["13:20","13:30"]},"d1":1,"d2":null},{"k":["8006ab2cab377796"],"ins":{"d1":["13:10","13:50","16:30"],"d2":["10:10","s1","15:50"]},"d1":1,"d2":"T"},{"k":["becd816ceeef2db0"],"ins":{"d1":["14:10"],"d2":["s1","s2"]},"d1":1,"d2":"T"},{"k":["818bc9ac3f285a65"],"ins":{"d1":["14:50"],"d2":["s3"]},"d1":1,"d2":"T"},{"k":["97865d0b029568c4"],"ins":{"d1":["15:10"],"d2":["s3","s4"]},"d1":1,"d2":"T"},{"k":["542fe8540fd73a89"],"ins":{"d1":["15:30"],"d2":["s3"]},"d1":1,"d2":"T"},{"k":["1a2a358b77829507"],"ins":{"d1":["16:10"],"d2":["s4"]},"d1":1,"d2":"T"},{"k":["f4989af15337df90"],"ins":{"d2":["s1","s2"]},"d1":0,"d2":"T"},{"k":["68f78284c801f816"],"ins":{"d2":["s1","s2"]},"d1":0,"d2":"T"},{"k":["7b01249a617817b3"],"ins":{"d2":["s2"]},"d1":0,"d2":"T"},{"k":["363f465cd3a12276"],"ins":{"d2":["s3","s4"]},"d1":0,"d2":"T"},{"k":["ea8d8d7c428bf4ee"],"ins":{"d2":["s4"]},"d1":0,"d2":"T"}]
+</script>
+<script>
+{
+const ROOMS=['컨퍼런스홀','오픈강의실','디벗 Lab 1','디벗 Lab 2'];
+const RC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)'];
+const DAYS={d1:{date:'2026-11-28',lab:'11/28 (토) 1일차'},d2:{date:'2026-11-29',lab:'11/29 (일) 2일차'}};
+// [start,end,title,who,type] type g=공통(알림 없음) s=세션 b=휴식/이동 (s,b 알림)
+const P1=[['12:00','13:00','등록 · 네트워킹','','g'],['13:00','13:10','인사말','구글러','g'],['13:10','13:20','오리엔테이션','김정준','g'],['13:20','13:30','지사코 공지','이서영','g'],
+['13:30','13:50','GES 1·2 · Gemini for Education 입문 · Gemini Notebook 입문','이서영','s'],['13:50','14:10','GES 3·4 · Gemini를 활용한 바이브 코딩 입문 · 수준별 자료 조정','김정준','s'],
+['14:10','14:30','GES 5·6 · 자료 및 주장의 신뢰성 평가하기 · 독해 지원 단계별 가이드','김현','s'],['14:30','14:50','휴식','','b'],
+['14:50','15:10','GES 7·8 · 심층적 인사이트를 위한 리믹스 · 수업 계획 및 보조 자료','김은정','s'],['15:10','15:30','GES 9·10 · 사고력을 포착하는 평가 설계 · 탐구 역량 배양','인우정','s'],
+['15:30','15:50','GES 11·12 · 비판적 사고 문제 해결 시나리오 · 학부모 안내문 작성','허영진','s'],['15:50','16:10','휴식','','b'],
+['16:10','16:30','GES 13·14 · 벤치마크 데이터를 교육 전략으로 · 적시 코칭 시스템','배가희','s'],['16:30','16:40','Gemini 인증 소개 · 내일 행사 안내','김정준','s']];
+const SES=[['10:30','11:20'],['11:30','12:20'],['14:00','14:50'],['15:00','15:50']];
+const G2=[[['김정준','재밌는 Gemini: 학습자료·학습만화·애니메이션'],['김현','PRD·MD 기반 Gem-Skills, NotebookLM, AI Studio'],['김동호','바이브코딩 설계사례: Gemini, AI Studio, Apps Script'],['박권','Gemini로 업무 확장하기: MCP 활용']],
+[['문지훈','Gemini로 살아남기'],['김현','PRD·MD 기반 Gem-Skills, NotebookLM, AI Studio'],['김동호','바이브코딩 설계사례: Gemini, AI Studio, Apps Script'],['박권','Gemini로 업무 확장하기: MCP 활용']],
+[['인우정','Gemini in Classroom + Gemini Notebook 수업 자료 제작'],['류시영','괜찮다고 말해줘! Gemini Notebook으로 사회정서교육'],['허영진','구글 도구로만 바이브코딩, 정말 될까요?'],['김은정','Google Vids 기초 활용']],
+[['인우정','Gemini in Classroom + Gemini Notebook 수업 자료 제작'],['류시영','괜찮다고 말해줘! Gemini Notebook으로 사회정서교육'],['전성운','업무는 가볍게, 수업 자료는 빠르게: Chrome Gemini & Gemini Notebook'],['배가희','Gemini Notebook을 수업과 평가에 활용하기']]];
+const P2=[['09:00','10:00','등록 · 네트워킹','','g'],['10:00','10:10','인사말','구글러','g'],['10:10','10:20','오리엔테이션','김정준','g'],['10:20','10:30','단체 사진 촬영','','b'],
+'s0',['12:20','14:00','점심 · 네트워킹 (자유 식사)','','b'],'s2','s3',['15:50','16:20','GES 시리즈 소개 · Gemini 인증 안내 · 정리','김정준','s']];
+P2.splice(5,0,'s1');
+const RECS=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ts=(d,hm)=>Date.parse(d+'T'+hm+':00+09:00');
+let off=0;const now=()=>Date.now()+off;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function hash(s){s='ges26|'+s.normalize('NFC').replace(/\s+/g,'').toLowerCase();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}
+
+function plan(rec){ // personal itinerary per day
+ const out={};const ins=rec.ins||{};
+ if(rec.d1)out.d1=P1.map(([s,e,t,w,ty])=>({s,e,t,w,ty,room:0,mine:(ins.d1||[]).includes(s)}));
+ if(rec.d2!==null&&rec.d2!==undefined)out.d2=P2.map(x=>{
+  if(typeof x!=='string'){const [s,e,t,w,ty]=x;return {s,e,t,w,ty,room:t.startsWith('점심')?-1:0,mine:(ins.d2||[]).includes(s)}}
+  const i=+x[1],[s,e]=SES[i],lab=(i+1)+'차시 · ';
+  if(rec.d2==='T'){const r=G2[i].findIndex(g=>g[0]===rec.name);
+   return r<0?{s,e,t:lab+'강의 없음 (자유 참관)',w:'',ty:'s',room:-1}:{s,e,t:lab+G2[i][r][1],w:G2[i][r][0],ty:'s',room:r,mine:true}}
+  if(!rec.d2)return {s,e,t:lab+'강의실 미배정',w:'등록 데스크에서 배정받으세요',ty:'s',room:-1};
+  const r=+rec.d2[i];return {s,e,t:lab+G2[i][r][1],w:G2[i][r][0],ty:'s',room:r}});
+ for(const d in out){out[d].forEach(it=>{it.a=ts(DAYS[d].date,it.s);it.b=ts(DAYS[d].date,it.e);it.day=d})}
+ return out}
+const roomName=it=>it.room<0?(it.t.includes('미배정')?'미배정':'자유'):ROOMS[it.room];
+const roomCol=it=>it.room<0?'var(--mut)':RC[it.room];
+
+let me=null,P=null,day=null;
+function show(rec,label){me=rec;P=plan(rec);$('who').textContent=label+' 님';$('me').hidden=false;
+ const ds=Object.keys(P);const today=new Date(now()+9*3600e3).toISOString().slice(0,10);
+ day=ds.find(d=>DAYS[d].date===today)||ds.find(d=>P[d].at(-1).b>now())||ds[0];
+ $('tabs').innerHTML=ds.map(d=>`<button data-d="${d}" aria-pressed="${d===day}">${DAYS[d].lab}</button>`).join('');
+ $('ics').hidden=window.self!==window.top;buildAlarms();render()}
+$('tabs').onclick=e=>{const d=e.target.dataset?.d;if(d){day=d;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));render()}};
+
+function render(){const t=now();
+ const c=new Date(t+9*3600e3).toISOString();$('clock').firstChild.textContent=c.slice(11,19);$('cdate').textContent=c.slice(5,10).replace('-','/')+' 한국 시간'+(off?' · 테스트':'');
+ if(!P)return;
+ const L=P[day];$('tlh').textContent='내 시간표 · '+DAYS[day].lab;
+ $('tl').innerHTML=L.map(it=>`<li class="${it.b<=t?'past':it.a<=t?'now':''} ${it.mine?'mine':''}"><div class="tm">${it.s}<small>~${it.e}</small></div><div class="d"><b>${esc(it.t)}</b><span class="chip" style="--rc:${roomCol(it)}">${esc(roomName(it))}</span><span class="m">${esc(it.w)}</span></div></li>`).join('');
+ const all=Object.values(P).flat();const cur=all.find(it=>it.a<=t&&t<it.b),nx=all.find(it=>it.a>t&&it.room!==undefined&&it.ty!=='g'||it.a>t&&it.room===0&&it.ty==='g'&&!cur);
+ const next=all.find(it=>it.a>=(cur?cur.b:t));
+ let h='';
+ if(cur){const p=Math.min(100,(t-cur.a)/(cur.b-cur.a)*100),m=Math.ceil((cur.b-t)/60000);
+  h=`<div class="top" style="--rc:${roomCol(cur)}"><div class="k">지금 · ${cur.s}~${cur.e}</div><div class="room">${esc(roomName(cur))}</div><div class="ttl">${esc(cur.t)}${cur.w?' · '+esc(cur.w):''}</div><div class="bar"><i style="width:${p}%"></i></div><div class="rem">종료까지 ${m}분</div></div>`}
+ else if(next){const m=Math.ceil((next.a-t)/60000);
+  h=`<div class="top" style="--rc:${roomCol(next)}"><div class="k">${m<=60?m+'분 후 시작':DAYS[next.day].lab+' '+next.s+' 시작'} · 이동할 곳</div><div class="room">${esc(roomName(next))}</div><div class="ttl">${esc(next.t)}${next.w?' · '+esc(next.w):''}</div></div>`}
+ else h=`<div class="top"><div class="k">일정 종료</div><div class="room">수고하셨습니다</div><div class="ttl">모든 일정이 끝났습니다.</div></div>`;
+ if(cur&&next)h+=`<div class="nx"><span class="t">다음 ${next.s}</span><span><span class="chip" style="--rc:${roomCol(next)}">${esc(roomName(next))}</span>${esc(next.t)}</span></div>`;
+ $('badge').innerHTML=h}
+
+// alarms
+let AL=[];
+function buildAlarms(){AL=[];const all=Object.values(P).flat();
+ all.forEach((it,i)=>{if(it.ty==='g')return;const n=all[i+1]&&all[i+1].day===it.day?all[i+1]:null;
+  const nt=n?`다음 ${n.s} · ${roomName(n)} · ${n.t}`:'오늘 일정이 모두 끝났습니다.';const lab=it.t.replace(/ · .*$/,'');
+  AL.push({id:it.day+it.e+'-5',t:it.b-300000,title:`5분 후 종료: ${lab}`,body:nt,it:n||it});
+  AL.push({id:it.day+it.e+'-0',t:it.b,title:`종료: ${lab}`,body:n?`지금 이동하세요 → ${roomName(n)} (${n.s} 시작) · ${n.t}`:nt,it:n||it})})}
+let fired=ls.get('ges.fired')||{};
+function tick(){render();const t=now();
+ for(const a of AL){if(a.t<=t&&t-a.t<120000&&!fired[a.id]){fired[a.id]=1;ls.set('ges.fired',fired);notify(a.title,a.body,a.it)}}}
+let ac=null;
+function beep(){try{if(!ac)return;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3)})}catch(e){}}
+async function notify(title,body,it){
+ const T=$('toast');T.style.setProperty('--rc',it?roomCol(it):'#ffb057');T.innerHTML=`<b>${esc(title)}</b><p>${esc(body)}</p><button id="tx">확인</button>`;T.hidden=false;$('tx').onclick=()=>T.hidden=true;
+ beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ const old=document.title;document.title='🔔 '+title;setTimeout(()=>document.title=old,15000);
+ try{if('Notification' in window&&Notification.permission==='granted'){const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+  if(r)r.showNotification(title,{body,tag:title,renotify:true,requireInteraction:true});else new Notification(title,{body,tag:title})}}catch(e){}}
+function astat(){const p='Notification' in window?Notification.permission:'none';
+ $('astat').innerHTML=ac?`<span class="ok">알림 켜짐</span> · 세션 종료 5분 전과 종료 시점에 소리·진동${p==='granted'?'·푸시':''} 알림을 드립니다. 이 페이지를 열어 두세요.`:'세션 종료 5분 전과 종료 시점에 알림을 드립니다. 아래 버튼을 눌러 알림을 켜 주세요.'}
+$('on').onclick=async()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume()}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
+ ls.set('ges.on',1);astat();beep()};
+$('test').onclick=()=>{if(!ac)$('on').click();const all=Object.values(P).flat(),n=all.find(it=>it.a>now())||all[0];notify('알림 테스트','이렇게 알려 드립니다. 다음: '+n.s+' · '+roomName(n)+' · '+n.t,n)};
+let wl=null;$('wake').onclick=async()=>{try{if(wl){await wl.release();wl=null;$('wake').textContent='화면 켜두기';return}wl=await navigator.wakeLock.request('screen');$('wake').textContent='화면 켜두기 해제';wl.addEventListener('release',()=>{wl=null;$('wake').textContent='화면 켜두기'})}catch(e){$('wake').textContent='이 기기는 지원 안 함'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(wl===null&&$('wake').textContent==='화면 켜두기 해제')$('wake').click()}});
+$('ics').onclick=()=>{const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GES//KR','CALSCALE:GREGORIAN'];
+ Object.values(P).flat().filter(it=>it.ty!=='g').forEach((it,i)=>{const m=(it.b-it.a)/60000;L.push('BEGIN:VEVENT','UID:ges-'+it.day+'-'+i+'@ges','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(it.a),'DTEND:'+z(it.b),'SUMMARY:['+roomName(it)+'] '+it.t,'LOCATION:'+roomName(it)+' · 서울에듀테크소프트랩','DESCRIPTION:'+(it.w||''),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:5분 후 종료','TRIGGER:PT'+(m-5)+'M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:종료 · 다음 장소로 이동','TRIGGER:PT'+m+'M','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='GES_내시간표.ics';a.click()};
+
+// search
+$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+ const k=await hash(q),m=RECS.filter(r=>r.k.includes(k));const M=$('msg');M.className='msg';
+ if(m.length!==1)$('out').onclick();if(!m.length){M.className='msg err';M.textContent='명단에서 찾지 못했습니다. 신청할 때 쓴 이름(띄어쓰기 무관)이나 이메일을 다시 확인해 주세요. 계속 안 되면 등록 데스크에 문의해 주세요.';return}
+ if(m.length>1){M.className='msg err';M.textContent='같은 이름으로 신청한 분이 여러 명입니다. 이메일 주소로 조회해 주세요.';return}
+ const label=q.includes('@')?q.replace(/^(.{2}).*(@.*)$/,'$1***$2'):q;const rec=m[0];if(rec.ins)rec.name=q.replace(/\s+/g,'');
+ ls.set('ges.me',{k,label,name:rec.name});M.textContent='찾았습니다. 아래에서 시간대별 강의실을 확인하세요.';show(rec,label)};
+$('out').onclick=()=>{ls.set('ges.me',null);me=P=null;$('me').hidden=true;$('tabs').innerHTML='';$('tl').innerHTML='<li class="empty" style="display:block">이름이나 이메일을 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li>';};
+
+// full timetable
+$('all').innerHTML=`<h3>11/28 (토) 1일차 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
+<h3>11/29 (일) 2일차</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}</td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
+
+// test mode
+$('simgo').onclick=()=>{const v=$('sim').value;if(!v)return;off=Date.parse(v+':00+09:00')-Date.now();fired={};$('simst').textContent='테스트 시각으로 동작 중입니다.';tick()};
+$('simoff').onclick=()=>{off=0;fired=ls.get('ges.fired')||{};$('simst').textContent='실시간으로 돌아왔습니다.';tick()};
+
+// boot
+try{if('serviceWorker' in navigator&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+const saved=ls.get('ges.me');if(saved){const r=RECS.find(x=>x.k.includes(saved.k));if(r){if(r.ins)r.name=saved.name;show(r,saved.label)}}
+if(ls.get('ges.on')){astat();$('astat').innerHTML+=' <b>(소리를 쓰려면 알림 켜기를 한 번 더 눌러 주세요)</b>'}
+tick();setInterval(tick,1000);
+}
+</script>
+
+</body></html>
