@@ -19,11 +19,21 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
 .hwrap,.wrap{max-width:1180px;margin:0 auto}
 .hwrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
 .sub{color:#c9d3e0;margin:8px 0 0;font-size:15px}
 .clock{font-size:clamp(28px,4vw,40px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock small{display:block;font-size:13px;font-weight:400;color:#c9d3e0;text-align:right}
-.dots{display:flex;gap:6px;margin-top:14px}.dots i{width:28px;height:6px;border-radius:3px}
+.kick{margin:0 0 8px;color:#ffd27a;font-weight:700;font-size:15px}
+.sub b{color:#fff;margin-right:6px}.sep{display:inline-block;width:1px;height:12px;background:#4a5a72;margin:0 10px;vertical-align:middle}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:16px;max-width:680px}
+.days div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.35}
+.days span{display:block;font-size:13px;font-weight:500;color:#c9d3e0;margin-bottom:2px}
+.days div:first-child{border-left:4px solid #4f8df5}.days div:last-child{border-left:4px solid #2fb565}
+.partners{background:#fff;border-bottom:1px solid #e3e6ea;padding-block:10px}
+.pwrap{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center}
+.pt{display:flex;align-items:center;gap:12px;text-decoration:none}
+.pt span{font-size:13px;font-weight:700;color:#5b6472;border:1px solid #d5d9df;border-radius:6px;padding:2px 8px}
+.pt img{display:block;width:auto}
 main{padding-block:24px 40px}
 .grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
@@ -71,17 +81,22 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 th{font-size:13px;color:var(--mut)}td.tm{white-space:nowrap;font-weight:700}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));width:min(560px,calc(100% - 24px));z-index:9;background:var(--band);color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);border-left:8px solid var(--rc,#ffb057)}
 #toast b{display:block;font-size:18px}#toast p{margin:4px 0 10px}#toast button{background:#fff;color:#111;min-height:40px;padding:8px 14px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut);font-size:14px}footer a{color:inherit}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
 </head><body>
 <header class="pad"><div class="hwrap">
- <div><h1>GES 강의실 안내</h1>
-  <p class="sub">Google AI Educator Series · 11/28(토)–11/29(일) · 서울에듀테크소프트랩 (건국대 신공학관 1층)</p>
-  <div class="dots" aria-hidden="true"><i style="background:#4f8df5"></i><i style="background:#ef5b4c"></i><i style="background:#2fb565"></i><i style="background:#f5a623"></i></div></div>
+ <div><p class="kick">강의실 안내 · 알림</p><h1>에듀벤처와 함께하는<br>Google AI 워크샵 2026</h1>
+  <p class="sub"><b>일시</b> 2026년 11월 28일(토)–29일(일) <span class="sep"></span><b>장소</b> 건국대학교 신공학관 (서울에듀테크소프트랩)</p>
+  <div class="days"><div><span>1일차 · 11/28 토</span>Google AI Educator Series 도장깨기</div><div><span>2일차 · 11/29 일</span>구글 챔피언의 Google AI 비법 공유</div></div></div>
  <div class="clock" id="clock">--:--:--<small id="cdate">한국 시간</small></div>
 </div></header>
+<div class="partners pad"><div class="pwrap">
+ <a href="https://edv.kr" class="pt"><span>주관</span><img src="logo-eduventure.png" alt="에듀벤처 (EduVenture)" height="40"></a>
+ <div class="pt"><span>후원</span><img src="logo-google-for-education.png" alt="Google for Education" height="44"></div>
+</div></div>
 
 <main class="pad"><div class="wrap grid">
  <section>
@@ -110,6 +125,7 @@ th{font-size:13px;color:var(--mut)}td.tm{white-space:nowrap;font-weight:700}
    <p class="note" id="simst">한국 시간 기준입니다. 이동하면 그 시각의 화면과 알림을 미리 볼 수 있습니다.</p></details>
  </section>
 </div></main>
+<footer class="pad"><div class="wrap">주관 (주)에듀벤처 · <a href="https://edv.kr">edv.kr</a> · 후원 Google for Education</div></footer>
 <div id="toast" hidden></div>
 
 <script id="data" type="application/json">[{"k":["ac77b79a5556c8b2","793c386e40254082"],"d1":1,"d2":null},{"k":["fb462b2b0fb8617a","ce7ac6ff5310d1cb"],"d1":1,"d2":null},{"k":["a8f291bf51d9c092","f99673def389a15e"],"d1":1,"d2":null},{"k":["4c0cc920a7ed6e67","34b26e72efc80f95"],"d1":1,"d2":"2020"},{"k":["c6c677f47aa8025b","4d3a18289a38bf7f"],"d1":0,"d2":"0033"},{"k":["22181d1cc1764871","43759663026308fb"],"d1":0,"d2":"2112"},{"k":["6cbd5fdecb43800c","fa0806d07b5191a5"],"d1":0,"d2":"0020"},{"k":["8f5d83429a111004","46b3348ea0ce8bdb"],"d1":0,"d2":"3010"},{"k":["38727fc8aba01867","a85d94554eca8c1e"],"d1":0,"d2":"0321"},{"k":["13daebe5909903c9","a4716b95f5af8863"],"d1":0,"d2":"1230"},{"k":["3a4ba02b0d2c0679","e63a2e14de51735f"],"d1":0,"d2":"0102"},{"k":["3ecf11828c4d6ecb","88985784b6c0f38f"],"d1":0,"d2":"2333"},{"k":["15bbadd03020d975","79ac882d5291f5ff"],"d1":1,"d2":null},{"k":["e628db225695dd46","0d52c06aa05b873e"],"d1":1,"d2":null},{"k":["c0587f42898a5d07","4adde90c2f0cd9e9"],"d1":1,"d2":null},{"k":["f5a299802b3d1f91","f859a52a2404ccc8"],"d1":1,"d2":null},{"k":["aa4062040b9ae650","ea054b7d55899e59"],"d1":1,"d2":"0222"},{"k":["54fad574026fa41a","f75da44a951591d6"],"d1":1,"d2":null},{"k":["25e38dd67b3dcd8c","45bf603b26fd3ddd"],"d1":1,"d2":null},{"k":["5d9c410edfd5308f","a3239fd5f352344c"],"d1":1,"d2":null},{"k":["9c8d798cbadea1dc","a1f4fba1e47b6559"],"d1":1,"d2":null},{"k":["b7531d514c3387d0","544a679001dd9042"],"d1":1,"d2":null},{"k":["9ff26159b98a2569","d67bd96954b420c3"],"d1":1,"d2":null},{"k":["7ab623ad5f88a294","c29e576d7dbe4b6a"],"d1":1,"d2":null},{"k":["51528224729987c8","ef316240b5f9c5fd"],"d1":0,"d2":"1332"},{"k":["9caadd21c91dfa0f","cb699a747740feda"],"d1":1,"d2":"3203"},{"k":["d2ab6e86ca090870","95f6e26d521c4f7b"],"d1":1,"d2":"0133"},{"k":["fb3f7d7d24801c1e","bc0f8851fbfe5ffa"],"d1":1,"d2":"3123"},{"k":["183fe15bde6962a5","d813f10674f8f817"],"d1":1,"d2":"1312"},{"k":["ab694e646d08bb85","e8dd81509f96d962"],"d1":1,"d2":"0002"},{"k":["57ca4e3ea31e168d","4fe9b0418e110eb0"],"d1":1,"d2":"1221"},{"k":["fa850f4c2f078f7e","f39920c8d58648ac"],"d1":1,"d2":"0002"},{"k":["be75bcf8af74e94b","01fe1213184fddd8"],"d1":1,"d2":"0033"},{"k":["994038a163232d36","531694852ed51a1d"],"d1":1,"d2":"3122"},{"k":["a3da699ed059e301","ead514ea0ec80835"],"d1":1,"d2":"1203"},{"k":["3b085cbb29b93ce7","f6cc828aec44ac6d"],"d1":1,"d2":"3222"},{"k":["bcb2e18965221fee","7f90df0199bd7b6c"],"d1":1,"d2":"1223"},{"k":["b2879742be2716e2","cd21879b81421f18"],"d1":1,"d2":"0001"},{"k":["f91195825339e8ab","2c8a6ed92407f37a"],"d1":1,"d2":"2122"},{"k":["2970fe18f64135f2","b6072b299e0773e0"],"d1":1,"d2":"2332"},{"k":["19754c22830b8902","1b673950b40ae1ca"],"d1":1,"d2":"2013"},{"k":["b72038b361ad2ed4","2905ec22d9056a31"],"d1":1,"d2":"1321"},{"k":["00614379df2d1dbc","284c0c59202db767"],"d1":1,"d2":"0032"},{"k":["a724a75303de5493","df2ea3ce9858b4ab"],"d1":1,"d2":"2002"},{"k":["ea6f821aea13b30c","bb5429f7ea2bc1a1"],"d1":0,"d2":"3223"},{"k":["87c47b8661244188","b05d92f520520c59"],"d1":0,"d2":"2321"},{"k":["81d4cc3b5852aaa3","820f186cbda1857b"],"d1":0,"d2":"0203"},{"k":["72729d66f4f067d7","545107cf21a93948"],"d1":0,"d2":"0110"},{"k":["50c5bfb0648fa658","a1a1038f23aa07a8"],"d1":0,"d2":"1222"},{"k":["3294e2ceb6ac79e4","db37e943686e80a3"],"d1":0,"d2":"2322"},{"k":["8c151a23f9d4ed2d","679648327b6f2f4c"],"d1":0,"d2":"2323"},{"k":["07541fa3d6704568","0083b6bbdea144e4"],"d1":0,"d2":"2122"},{"k":["64e7b40d9f0b26f0","08798eb2b8115cd9"],"d1":0,"d2":"0022"},{"k":["8c28c5eee517b08a","ea8f34e29caad9aa"],"d1":0,"d2":"2031"},{"k":["1943125f54e280fc","3c1b67a32c8cd371"],"d1":0,"d2":"1332"},{"k":["f91d31b54587bef8","24c28abfb53799fb"],"d1":0,"d2":"0310"},{"k":["9f70f34e78bc0a1d","b2ded8e129a731b4"],"d1":0,"d2":"2321"},{"k":["913341b776c4e09a","0089bfa459955731"],"d1":0,"d2":"0212"},{"k":["b9dee37f0986a7d6","f34fbc521f42088a"],"d1":0,"d2":"2130"},{"k":["320affbc57c79096","11ff37a5f5bad74b"],"d1":0,"d2":"0201"},{"k":["853b40812a09fd80","7201af0a8b0eb7df"],"d1":0,"d2":"1303"},{"k":["8e36547d6b77771d","6d76282f0d9d97dd"],"d1":0,"d2":"0003"},{"k":["90560397f85a884c","6c80aff43e206c97"],"d1":0,"d2":"1332"},{"k":["5adf105a2c5fa754","198760e667d58d42"],"d1":0,"d2":"2323"},{"k":["e6a56edc2ecb1224","3172dfd021aca9d4"],"d1":0,"d2":"1002"},{"k":["c43338cb27b394cf","6c52ffe0741e0e2f"],"d1":0,"d2":"2122"},{"k":["afa56bb61e1f7812","8840ceec9377af74"],"d1":0,"d2":"0210"},{"k":["7e8fea705c8c8a31","8d2a92dadefc19e3"],"d1":0,"d2":"0130"},{"k":["818a5e088a029bab","d6c925761acf94fe"],"d1":1,"d2":"3230"},{"k":["098e0d2ed1618ec9","1299e497c1039581"],"d1":0,"d2":"2310"},{"k":["0fbccacdc62febb3","0d3faf2f27c53023"],"d1":1,"d2":null},{"k":["38d19f804dcc6d30","de9c93f54a4b5e4e"],"d1":0,"d2":"3033"},{"k":["1874474e413f8a7b","7f37e2899b316c83"],"d1":0,"d2":"3233"},{"k":["ea7eb1c0998fae7f","ed8a8a77c09c7d35"],"d1":1,"d2":"2101"},{"k":["4e623071984d69eb","ab4a26ff8eaed7f3"],"d1":0,"d2":"0101"},{"k":["5cb2d4f058129c19","85da4f320b3007cb"],"d1":0,"d2":"2033"},{"k":["e2b2004990bdbfce","a910474ac7cfc89e"],"d1":1,"d2":null},{"k":["0811ff15e356c0c2","a3a44554181d61e1"],"d1":0,"d2":"2131"},{"k":["3e8260d03d8c8a12","5d8339190e8c1552"],"d1":0,"d2":"0330"},{"k":["5d79a06d648ea3dd","4f909074ac2706ab"],"d1":0,"d2":"0001"},{"k":["1fe308dbf607bc0f","042504a33469d0f4"],"d1":0,"d2":"2110"},{"k":["d6bffacc2d8c9032","74ce8b29350be3a9"],"d1":1,"d2":"1310"},{"k":["a1b75a8fde29a8d7","64c6e3ba51f567e0"],"d1":0,"d2":"0102"},{"k":["f30dc0d3f83b5665","cea33e8fc78a6f15"],"d1":1,"d2":"1320"},{"k":["8cbaa0591118d19b","13b09bfc16ab18c9"],"d1":1,"d2":"1320"},{"k":["c56eae6b5e30bbcf","fb0b0edb9d170fca"],"d1":1,"d2":"3021"},{"k":["b8d8ec44ee07a8c0","e05760e73bc05052"],"d1":1,"d2":"2322"},{"k":["e249eedcdc20ad51","356f4b154529154a"],"d1":1,"d2":"0203"},{"k":["b2f694aba69781fe","f42bbb05cf2ba1ce"],"d1":1,"d2":"0203"},{"k":["45a161fac4801463","75a3bb7482978f10"],"d1":1,"d2":"2330"},{"k":["3f553c5033f6c4a5","edd86e89aed61b92"],"d1":0,"d2":""},{"k":["afa1e2417d284207","a817c9299edb8b4e"],"d1":1,"d2":null},{"k":["e6c470d2651e85a9","e63a2e14de51735f"],"d1":0,"d2":""},{"k":["9dacf32a713c3e81","6018c21c286c2969"],"d1":1,"d2":""},{"k":["bedbd2b1db533dd4"],"ins":{"d1":["13:20","13:30"]},"d1":1,"d2":null},{"k":["8006ab2cab377796"],"ins":{"d1":["13:10","13:50","16:30"],"d2":["10:10","s1","15:50"]},"d1":1,"d2":"T"},{"k":["becd816ceeef2db0"],"ins":{"d1":["14:10"],"d2":["s1","s2"]},"d1":1,"d2":"T"},{"k":["818bc9ac3f285a65"],"ins":{"d1":["14:50"],"d2":["s3"]},"d1":1,"d2":"T"},{"k":["97865d0b029568c4"],"ins":{"d1":["15:10"],"d2":["s3","s4"]},"d1":1,"d2":"T"},{"k":["542fe8540fd73a89"],"ins":{"d1":["15:30"],"d2":["s3"]},"d1":1,"d2":"T"},{"k":["1a2a358b77829507"],"ins":{"d1":["16:10"],"d2":["s4"]},"d1":1,"d2":"T"},{"k":["f4989af15337df90"],"ins":{"d2":["s1","s2"]},"d1":0,"d2":"T"},{"k":["68f78284c801f816"],"ins":{"d2":["s1","s2"]},"d1":0,"d2":"T"},{"k":["7b01249a617817b3"],"ins":{"d2":["s2"]},"d1":0,"d2":"T"},{"k":["363f465cd3a12276"],"ins":{"d2":["s3","s4"]},"d1":0,"d2":"T"},{"k":["ea8d8d7c428bf4ee"],"ins":{"d2":["s4"]},"d1":0,"d2":"T"}]
@@ -222,8 +238,8 @@ $('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)r
 $('out').onclick=()=>{ls.set('ges.me',null);me=P=null;$('me').hidden=true;$('tabs').innerHTML='';$('tl').innerHTML='<li class="empty" style="display:block">이름이나 이메일을 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li>';};
 
 // full timetable
-$('all').innerHTML=`<h3>11/28 (토) 1일차 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
-<h3>11/29 (일) 2일차</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}</td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
+$('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장깨기 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
+<h3>11/29 (일) 2일차 · 구글 챔피언의 Google AI 비법 공유</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}</td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
 
 // test mode
 $('simgo').onclick=()=>{const v=$('sim').value;if(!v)return;off=Date.parse(v+':00+09:00')-Date.now();fired={};$('simst').textContent='테스트 시각으로 동작 중입니다.';tick()};
