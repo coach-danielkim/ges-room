@@ -145,18 +145,15 @@ const ROOMS=['컨퍼런스홀','오픈강의실','디벗 Lab 1','디벗 Lab 2'];
 const RC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)'];
 const DAYS={d1:{date:'2026-11-28',lab:'11/28 (토) 1일차'},d2:{date:'2026-11-29',lab:'11/29 (일) 2일차'}};
 // [start,end,title,who,type] type g=공통(알림 없음) s=세션 b=휴식/이동 (s,b 알림)
-const P1=[['12:00','13:00','등록 · 네트워킹','','g'],['13:00','13:10','인사말','구글러','g'],['13:10','13:20','오리엔테이션','김정준','g'],['13:20','13:30','지사코 공지','이서영','g'],
+const P1=[['12:30','13:00','등록 · 네트워킹','','g'],['13:00','13:10','인사말','구글러','g'],['13:10','13:20','오리엔테이션','김정준','g'],['13:20','13:30','지사코 공지','이서영','g'],
 ['13:30','13:50','GES 1·2 · Gemini for Education 입문 · Gemini Notebook 입문','이서영','s'],['13:50','14:10','GES 3·4 · Gemini를 활용한 바이브 코딩 입문 · 수준별 자료 조정','김정준','s'],
 ['14:10','14:30','GES 5·6 · 자료 및 주장의 신뢰성 평가하기 · 독해 지원 단계별 가이드','김현','s'],['14:30','14:50','휴식','','b'],
 ['14:50','15:10','GES 7·8 · 심층적 인사이트를 위한 리믹스 · 수업 계획 및 보조 자료','김은정','s'],['15:10','15:30','GES 9·10 · 사고력을 포착하는 평가 설계 · 탐구 역량 배양','인우정','s'],
 ['15:30','15:50','GES 11·12 · 비판적 사고 문제 해결 시나리오 · 학부모 안내문 작성','허영진','s'],['15:50','16:10','휴식','','b'],
 ['16:10','16:30','GES 13·14 · 벤치마크 데이터를 교육 전략으로 · 적시 코칭 시스템','배가희','s'],['16:30','16:40','Gemini 인증 소개 · 내일 행사 안내','김정준','s']];
 const SES=[['10:30','11:20'],['11:30','12:20'],['14:00','14:50'],['15:00','15:50']];
-const G2=[[['김정준','재밌는 Gemini: 학습자료·학습만화·애니메이션'],['김현','PRD·MD 기반 Gem-Skills, NotebookLM, AI Studio'],['김동호','바이브코딩 설계사례: Gemini, AI Studio, Apps Script'],['박권','Gemini로 업무 확장하기: MCP 활용']],
-[['문지훈','Gemini로 살아남기'],['김현','PRD·MD 기반 Gem-Skills, NotebookLM, AI Studio'],['김동호','바이브코딩 설계사례: Gemini, AI Studio, Apps Script'],['박권','Gemini로 업무 확장하기: MCP 활용']],
-[['인우정','Gemini in Classroom + Gemini Notebook 수업 자료 제작'],['류시영','괜찮다고 말해줘! Gemini Notebook으로 사회정서교육'],['허영진','구글 도구로만 바이브코딩, 정말 될까요?'],['김은정','Google Vids 기초 활용']],
-[['인우정','Gemini in Classroom + Gemini Notebook 수업 자료 제작'],['류시영','괜찮다고 말해줘! Gemini Notebook으로 사회정서교육'],['전성운','업무는 가볍게, 수업 자료는 빠르게: Chrome Gemini & Gemini Notebook'],['배가희','Gemini Notebook을 수업과 평가에 활용하기']]];
-const P2=[['09:00','10:00','등록 · 네트워킹','','g'],['10:00','10:10','인사말','구글러','g'],['10:10','10:20','오리엔테이션','김정준','g'],['10:20','10:30','단체 사진 촬영','','b'],
+const G2=[[["김정준", "Gemini 재밌나이?", "Gemini로 고품질 Slide 제작 · Vids 활용 학습/공지 애니메이션 제작"], ["김현", "PRD 아세요?", "PRD·MD 기반 Gemini Gem-Skills, NotebookLM, AI Studio, Slides·Vids 활용"], ["김동호", "구글만으로 바이브코딩하기", "Gemini, AI Studio, Apps Script, Notebook"], ["박권", "Gemini로 업무 확장하기", "Gemini 맞춤 앱 제작, MCP 활용"]], [["문지훈", "Gemini와 함께 오늘도 살아남기", "Gemini, 바이브코딩"], ["김현", "PRD 아세요?", "PRD·MD 기반 Gemini Gem-Skills, NotebookLM, AI Studio, Slides·Vids 활용"], ["김동호", "구글만으로 바이브코딩하기", "Gemini, AI Studio, Apps Script, Notebook"], ["박권", "Gemini로 업무 확장하기", "Gemini 맞춤 앱 제작, MCP 활용"]], [["인우정", "Gemini in Classroom", "Gemini Notebook을 활용한 수업 자료 제작"], ["류시영", "Gemini Notebook 이렇게 쓰세요!", "Gemini Notebook"], ["허영진", "바이브코딩", "Gemini, Google Stitch, Google AI Studio"], ["김은정", "AI 영상 제작 첫걸음", "Google Vids"]], [["인우정", "Gemini in Classroom", "Gemini Notebook을 활용한 수업 자료 제작"], ["류시영", "Gemini Notebook 이렇게 쓰세요!", "Gemini Notebook"], ["전성운", "맞춤형 슬라이드, 인포그래픽 만들기", "Gemini, Gemini Notebook"], ["배가희", "수업과 평가에 AI 활용", "Gemini Notebook"]]];
+const P2=[['09:30','10:00','등록 · 네트워킹','','g'],['10:00','10:10','인사말','구글러','g'],['10:10','10:20','오리엔테이션','김정준','g'],['10:20','10:30','단체 사진 촬영','','b'],
 's0',['12:20','14:00','점심 · 네트워킹 (자유 식사)','','b'],'s2','s3',['15:50','16:20','GES 시리즈 소개 · Gemini 인증 안내 · 정리','김정준','s']];
 P2.splice(5,0,'s1');
 const RECS=JSON.parse(document.getElementById('data').textContent);
@@ -180,9 +177,9 @@ function plan(rec){ // personal itinerary per day
   if(typeof x!=='string'){const [s,e,t,w,ty]=x;return {s,e,t,w,ty,room:t.startsWith('점심')?-1:0,mine:(ins.d2||[]).includes(s)}}
   const i=+x[1],[s,e]=SES[i],lab=(i+1)+'차시 · ';
   if(rec.d2==='T'){const r=G2[i].findIndex(g=>g[0]===rec.name);
-   return r<0?{s,e,t:lab+'강의 없음 (자유 참관)',w:'',ty:'s',room:-1}:{s,e,t:lab+G2[i][r][1],w:G2[i][r][0],ty:'s',room:r,mine:true}}
+   return r<0?{s,e,t:lab+'강의 없음 (자유 참관)',w:'',ty:'s',room:-1}:{s,e,t:lab+G2[i][r][1],w:G2[i][r][0]+' · '+G2[i][r][2],ty:'s',room:r,mine:true}}
   if(!rec.d2)return {s,e,t:lab+'강의실 미배정',w:'등록 데스크에서 배정받으세요',ty:'s',room:-1};
-  const r=+rec.d2[i];return {s,e,t:lab+G2[i][r][1],w:G2[i][r][0],ty:'s',room:r}});
+  const r=+rec.d2[i];return {s,e,t:lab+G2[i][r][1],w:G2[i][r][0]+' · '+G2[i][r][2],ty:'s',room:r}});
  for(const d in out){out[d].forEach(it=>{it.a=ts(DAYS[d].date,it.s);it.b=ts(DAYS[d].date,it.e);it.day=d})}
  return out}
 const roomName=it=>it.room<0?(it.t.includes('미배정')?'미배정':'자유'):ROOMS[it.room];
@@ -255,7 +252,7 @@ $('out').onclick=()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}ls.se
 
 // full timetable
 $('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장깨기 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
-<h3>11/29 (일) 2일차 · 구글 챔피언의 Google AI 비법 공유</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}</td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
+<h3>11/29 (일) 2일차 · 구글 챔피언의 Google AI 비법 공유</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}<br><small>${esc(g[2])}</small></td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
 
 // test mode
 $('simgo').onclick=()=>{const v=$('sim').value;if(!v)return;off=Date.parse(v+':00+09:00')-Date.now();fired={};$('simst').textContent='테스트 시각으로 동작 중입니다.';tick()};
