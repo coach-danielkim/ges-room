@@ -51,6 +51,13 @@ button{font:inherit;font-weight:700;font-size:15px;padding:12px 16px;min-height:
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:3px solid var(--r0);outline-offset:2px}
 .gl{font-weight:700;margin:0 0 8px}#gbtn{min-height:44px}.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:14px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.pname{margin:-6px 0 12px;font-weight:700;color:var(--mut)}
+.exam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:light-dark(#fff3c4,#2e2508);border:2px dashed light-dark(#e0a800,#b88a00)}
+.ex-l{display:grid;gap:2px}.ex-k{font-weight:700;font-size:15px}
+.ex-c{font:900 clamp(30px,6vw,40px)/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:light-dark(#7a4b00,#ffd27a)}
+.ex-s{font-size:14px;color:var(--mut)}
+#excopy{background:light-dark(#7a4b00,#ffd27a);color:light-dark(#fff,#1a1200)}
+.xchip{display:inline-block;margin-left:6px;font-size:13px;border-radius:6px;padding:1px 8px;background:light-dark(#fff3c4,#2e2508);border:1px dashed light-dark(#e0a800,#b88a00);color:light-dark(#7a4b00,#ffd27a)}.xchip b{letter-spacing:.06em}
 .msg{margin:10px 0 0;font-size:15px}.hint{margin:10px 0 0;font-size:15px;background:var(--hi);border-radius:8px;padding:8px 12px}.msg.err{color:var(--r1)}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
 .who b{font-size:22px}.who a{color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline}
@@ -126,7 +133,8 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
  </section>
  <section>
   <div class="tabs" id="tabs"></div>
-  <h2 id="tlh">내 시간표</h2>
+  <h2 id="tlh">내 시간표</h2><p class="pname" id="pname"></p>
+  <div id="exam" class="exam" hidden><div class="ex-l"><span class="ex-k">🎓 Gemini 인증 시험 코드</span><span class="ex-c">EDUVENT</span><span class="ex-s">1일차 GES 세션에서 시험을 볼 때 이 코드를 입력하세요</span></div><button id="excopy" type="button">코드 복사</button></div>
   <ol class="tl" id="tl"><li class="empty" style="display:block">이름, 이메일 또는 휴대폰 번호를 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li></ol>
   <details><summary>전체 시간표 보기</summary><div id="all"></div></details>
   <details><summary>운영자 테스트 (시간 이동)</summary>
@@ -143,7 +151,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 {
 const ROOMS=['컨퍼런스홀','오픈강의실','디벗 Lab 1','디벗 Lab 2'];
 const RC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)'];
-const DAYS={d1:{date:'2026-11-28',lab:'11/28 (토) 1일차'},d2:{date:'2026-11-29',lab:'11/29 (일) 2일차'}};
+const DAYS={d1:{date:'2026-11-28',lab:'11/28 (토) 1일차',name:'Google AI Educator Series 도장깨기'},d2:{date:'2026-11-29',lab:'11/29 (일) 2일차',name:'구글 챔피언의 Google AI 비법 공유'}};
 // [start,end,title,who,type] type g=공통(알림 없음) s=세션 b=휴식/이동 (s,b 알림)
 const P1=[['12:30','13:00','등록 · 네트워킹','','g'],['13:00','13:10','인사말','구글러','g'],['13:10','13:20','오리엔테이션','김정준','g'],['13:20','13:30','지사코 공지','이서영','g'],
 ['13:30','13:50','GES 1·2 · Gemini for Education 입문 · Gemini Notebook 입문','이서영','s'],['13:50','14:10','GES 3·4 · Gemini를 활용한 바이브 코딩 입문 · 수준별 자료 조정','김정준','s'],
@@ -196,8 +204,8 @@ $('tabs').onclick=e=>{const d=e.target.dataset?.d;if(d){day=d;[...$('tabs').chil
 function render(){const t=now();
  const c=new Date(t+9*3600e3).toISOString();$('clock').firstChild.textContent=c.slice(11,19);$('cdate').textContent=c.slice(5,10).replace('-','/')+' 한국 시간'+(off?' · 테스트':'');
  if(!P)return;
- const L=P[day];$('tlh').textContent='내 시간표 · '+DAYS[day].lab;
- $('tl').innerHTML=L.map(it=>`<li class="${it.b<=t?'past':it.a<=t?'now':''} ${it.mine?'mine':''}"><div class="tm">${it.s}<small>~${it.e}</small></div><div class="d"><b>${esc(it.t)}</b><span class="chip" style="--rc:${roomCol(it)}">${esc(roomName(it))}</span><span class="m">${esc(it.w)}</span></div></li>`).join('');
+ const L=P[day];$('tlh').textContent='내 시간표 · '+DAYS[day].lab;$('pname').textContent=DAYS[day].name;$('exam').hidden=day!=='d1';
+ $('tl').innerHTML=L.map(it=>`<li class="${it.b<=t?'past':it.a<=t?'now':''} ${it.mine?'mine':''}"><div class="tm">${it.s}<small>~${it.e}</small></div><div class="d"><b>${esc(it.t)}</b><span class="chip" style="--rc:${roomCol(it)}">${esc(roomName(it))}</span><span class="m">${esc(it.w)}</span>${it.day==='d1'&&it.t.startsWith('GES')?'<span class="xchip">시험 코드 <b>EDUVENT</b></span>':''}</div></li>`).join('');
  const all=Object.values(P).flat();const cur=all.find(it=>it.a<=t&&t<it.b),nx=all.find(it=>it.a>t&&it.room!==undefined&&it.ty!=='g'||it.a>t&&it.room===0&&it.ty==='g'&&!cur);
  const next=all.find(it=>it.a>=(cur?cur.b:t));
  let h='';
@@ -206,6 +214,7 @@ function render(){const t=now();
  else if(next){const m=Math.ceil((next.a-t)/60000);
   h=`<div class="top" style="--rc:${roomCol(next)}"><div class="k">${m<=60?m+'분 후 시작':DAYS[next.day].lab+' '+next.s+' 시작'} · 이동할 곳</div><div class="room">${esc(roomName(next))}</div><div class="ttl">${esc(next.t)}${next.w?' · '+esc(next.w):''}</div></div>`}
  else h=`<div class="top"><div class="k">일정 종료</div><div class="room">수고하셨습니다</div><div class="ttl">모든 일정이 끝났습니다.</div></div>`;
+ {const g=cur&&cur.day==='d1'&&cur.t.startsWith('GES')?cur:null;if(g)h+=`<div class="nx"><span class="t">시험 코드</span><span class="xchip" style="margin:0;justify-self:start"><b>EDUVENT</b></span></div>`}
  if(cur&&next)h+=`<div class="nx"><span class="t">다음 ${next.s}</span><span><span class="chip" style="--rc:${roomCol(next)}">${esc(roomName(next))}</span>${esc(next.t)}</span></div>`;
  $('badge').innerHTML=h}
 
@@ -251,7 +260,7 @@ async function find(q,g){
 $('out').onclick=()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}ls.set('ges.me2',null);me=P=null;$('me').hidden=true;$('tabs').innerHTML='';$('tl').innerHTML='<li class="empty" style="display:block">이름, 이메일 또는 휴대폰 번호를 입력하면 시간대별 강의실과 강의 제목이 여기에 나옵니다.</li>';};
 
 // full timetable
-$('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장깨기 · 전 일정 컨퍼런스홀</h3><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
+$('all').innerHTML=`<h3>11/28 (토) 1일차 · Google AI Educator Series 도장깨기 · 전 일정 컨퍼런스홀</h3><p><span class="xchip" style="margin:0">GES 세션 시험 코드 <b>EDUVENT</b></span></p><div class="scroll"><table><tr><th>시간</th><th>내용</th><th>진행</th></tr>${P1.map(r=>`<tr><td class="tm">${r[0]}~${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
 <h3>11/29 (일) 2일차 · 구글 챔피언의 Google AI 비법 공유</h3><div class="scroll"><table><tr><th>시간</th>${ROOMS.map((r,i)=>`<th><span class="chip" style="--rc:${RC[i]}">${r}</span></th>`).join('')}</tr>${P2.map(x=>typeof x==='string'?(i=>`<tr><td class="tm">${SES[i][0]}~${SES[i][1]}</td>${G2[i].map(g=>`<td><b>${esc(g[0])}</b><br>${esc(g[1])}<br><small>${esc(g[2])}</small></td>`).join('')}</tr>`)(+x[1]):`<tr><td class="tm">${x[0]}~${x[1]}</td><td colspan="4">${esc(x[2])}${x[3]?' · '+esc(x[3]):''} (컨퍼런스홀)</td></tr>`).join('')}</table></div>`;
 
 // test mode
@@ -265,6 +274,8 @@ if(GOOGLE_CLIENT_ID&&window.self===window.top&&window.crypto&&crypto.subtle){con
    if(p.email){$('q').value='';find(p.email,p.email)}}catch(e){$('msg').textContent='Google 로그인 정보를 읽지 못했습니다. 아래에서 직접 조회해 주세요.'}}});
   google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'ko',width:Math.min(320,$('gbtn').clientWidth||320)});$('gsi').hidden=false}catch(e){}};
  document.head.appendChild(s)}
+
+$('excopy').onclick=async()=>{const B=$('excopy');try{await navigator.clipboard.writeText('EDUVENT');B.textContent='복사됨 ✓'}catch(e){B.textContent='EDUVENT'}setTimeout(()=>B.textContent='코드 복사',2000)};
 
 // boot
 try{if('serviceWorker' in navigator&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
