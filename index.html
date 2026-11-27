@@ -26,9 +26,15 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.05;letter-spacing:-.02em;margi
 .kick{margin:0 0 8px;color:#ffd27a;font-weight:700;font-size:15px}
 .sub b{color:#fff;margin-right:6px}.sep{display:inline-block;width:1px;height:12px;background:#4a5a72;margin:0 10px;vertical-align:middle}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:16px;max-width:680px}
-.days div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.35}
+.days a{display:block;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.35;transition:background .15s,transform .15s}
+.days a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}.days a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.days i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#ffd27a;margin-top:6px}
+.home{color:#fff;text-decoration:none;display:inline-block}.home em{font-style:normal;background:linear-gradient(90deg,#6ea8ff,#ff7f73 35%,#ffd27a 65%,#5fd38d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home .go{width:.62em;height:.62em;margin-left:.22em;vertical-align:.05em;transition:transform .15s}
+.home:hover .go{transform:translate(3px,-3px)}.home:focus-visible{outline:3px solid #ffd27a;outline-offset:4px;border-radius:6px}
+.homehint{margin:6px 0 0;font-size:13px;color:#9fb0c6}
 .days span{display:block;font-size:13px;font-weight:500;color:#c9d3e0;margin-bottom:2px}
-.days div:first-child{border-left:4px solid #4f8df5}.days div:last-child{border-left:4px solid #2fb565}
+.days a:first-child{border-left:4px solid #4f8df5}.days a:last-child{border-left:4px solid #2fb565}
 .partners{background:#fff;border-bottom:1px solid #e3e6ea;padding-block:10px}
 .pwrap{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center}
 .pt{display:flex;align-items:center;gap:12px;text-decoration:none}
@@ -88,9 +94,9 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 
 </head><body>
 <header class="pad"><div class="hwrap">
- <div><p class="kick">강의실 안내 · 알림</p><h1>에듀벤처와 함께하는<br>Google AI 워크샵 2026</h1>
+ <div><p class="kick">강의실 안내 · 알림</p><h1><a class="home" href="https://sites.google.com/view/edvkr/event/GES-261128?authuser=0" target="_blank" rel="noopener">에듀벤처와 함께하는<br><em>Google AI 워크샵 2026</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffd27a"/><path d="M8 16 16 8M9.5 8H16v6.5" stroke="#0f1b2d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h1><p class="homehint">제목을 누르면 전체 프로그램 홈페이지로 이동합니다</p>
   <p class="sub"><b>일시</b> 2026년 11월 28일(토)–29일(일) <span class="sep"></span><b>장소</b> 건국대학교 신공학관 (서울에듀테크소프트랩)</p>
-  <div class="days"><div><span>1일차 · 11/28 토</span>Google AI Educator Series 도장깨기</div><div><span>2일차 · 11/29 일</span>구글 챔피언의 Google AI 비법 공유</div></div></div>
+  <div class="days"><a href="https://sites.google.com/view/edvkr/event/GES-261128?authuser=0" target="_blank" rel="noopener"><span>1일차 · 11/28 토</span>Google AI Educator Series 도장깨기<i>프로그램 보기 →</i></a><a href="https://sites.google.com/view/edvkr/event/Gemini-261129?authuser=0" target="_blank" rel="noopener"><span>2일차 · 11/29 일</span>구글 챔피언의 Google AI 비법 공유<i>프로그램 보기 →</i></a></div></div>
  <div class="clock" id="clock">--:--:--<small id="cdate">한국 시간</small></div>
 </div></header>
 <div class="partners pad"><div class="pwrap">
